@@ -76,3 +76,11 @@ INSERT INTO crypto_pairs (base_symbol_id, quote_symbol_id, pair_name, active) VA
 (1, 3, 'BTCUSDT', TRUE),
 (2, 3, 'ETHUSDT', TRUE);
 
+CREATE TABLE audit_trails (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    module VARCHAR(50) NOT NULL,
+    action_type VARCHAR(50) NOT NULL,
+    user_id BIGINT,
+    details TEXT,
+    timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
